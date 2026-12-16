@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { usePageMeta } from "../seo.js";
 import { api, API_URL, ApiError } from "../api.js";
 import { naira } from "../cart/cartLogic.js";
 import ProductsTab from "./ProductsTab.jsx";
@@ -42,6 +43,7 @@ function Login({ onToken }) {
 const TABS = [["orders", "Orders"], ["products", "Products"], ["discounts", "Discount codes"], ["delivery", "Delivery fees"]];
 
 export default function Admin() {
+  usePageMeta({ title: "Admin", noindex: true });
   const [token, setToken] = useState(read);
   const [tab, setTab] = useState("orders");
   const [summary, setSummary] = useState(null);

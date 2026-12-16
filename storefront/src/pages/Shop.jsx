@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { useCatalogue } from "../data/CatalogueContext.jsx";
 import ProductCard from "../components/ProductCard.jsx";
+import { usePageMeta } from "../seo.js";
 import { filterProducts } from "../data/filter.js";
 
 const SORTS = [
@@ -14,6 +15,7 @@ const SORTS = [
 export default function Shop() {
   const { products, categories: CATEGORIES, loading, error } = useCatalogue();
   const [params, setParams] = useSearchParams();
+  usePageMeta({ title: "Shop", description: "Browse bags, clothing, shoes and accessories. Delivery to every state in Nigeria.", path: "/shop" });
   const category = CATEGORIES.some((c) => c.id === params.get("category")) ? params.get("category") : "";
   const sort = SORTS.some((s) => s.id === params.get("sort")) ? params.get("sort") : "new";
   const items = useMemo(() => filterProducts(products, category, sort), [products, category, sort]);

@@ -9,6 +9,8 @@ import ProductCard from "../components/ProductCard.jsx";
 import { useCart } from "../cart/CartContext.jsx";
 import { naira } from "../cart/cartLogic.js";
 import NotFound from "./NotFound.jsx";
+import { usePageMeta, useJsonLd, productJsonLd } from "../seo.js";
+import { site } from "../data/site.js";
 
 function Details({ items }) {
   const [open, setOpen] = useState(true);
@@ -38,6 +40,8 @@ export default function Product() {
   const [color, setColor] = useState("");
   const [qty, setQty] = useState(1);
   const [error, setError] = useState("");
+  usePageMeta({ title: product?.name, description: product?.blurb, image: product?.image, path: `/product/${id}`, noindex: !product });
+  useJsonLd(productJsonLd(product));
 
   useEffect(() => { if (product) { setSize(product.sizes.length === 1 ? product.sizes[0] : ""); setColor(product.colors[0]); setQty(1); setError(""); } }, [product]);
   if (loading) return <div className="mx-auto max-w-[88rem] px-5 pt-40 md:px-10" role="status">Loading…</div>;
@@ -89,6 +93,7 @@ export default function Product() {
             {soldOut ? "Sold out" : "Add to cart"}
           </motion.button>
           <div className="mt-8"><Details items={product.details} /></div>
+          {site.whatsapp && <p className="mt-4 text-sm"><a className="underline underline-offset-4" href={`https://wa.me/${site.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`Hello, I have a question about ${product.name}`)}`} target="_blank" rel="noopener noreferrer">Ask about this piece on WhatsApp</a></p>}
           <p className="mt-6 text-sm opacity-70">Delivery to every state in Nigeria. The fee is shown at checkout.</p>
         </div>
       </div>

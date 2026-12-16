@@ -1,6 +1,13 @@
-// Shop details. Set the WhatsApp number (digits only, with country code, e.g. 2348012345678) and Instagram handle here;
-// until then those links stay hidden. Everything else the shop owner changes from the admin page in Phase 2.
-export const site = { name: "Folumade's Store", whatsapp: "", instagram: "", email: "" };
+// Shop details, set in Vercel's environment variables (names only here). Links stay hidden until they are filled in.
+// VITE_WHATSAPP: digits with country code, e.g. 2348012345678. VITE_INSTAGRAM: handle. VITE_CONTACT_EMAIL. VITE_SITE_URL: the live address.
+const env = import.meta.env || {}; // empty under plain Node (unit tests)
+export const site = {
+  name: "Folumade's Store",
+  whatsapp: env.VITE_WHATSAPP || "",
+  instagram: env.VITE_INSTAGRAM || "",
+  email: env.VITE_CONTACT_EMAIL || "",
+  url: (env.VITE_SITE_URL || "").replace(/\/+$/, ""),
+};
 
 export const NIGERIAN_STATES = [
   "Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu",
