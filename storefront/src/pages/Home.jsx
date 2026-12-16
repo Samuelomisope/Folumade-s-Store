@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
+import { usePageMeta } from "../seo.js";
 import { useCatalogue } from "../data/CatalogueContext.jsx";
 import ProductArt from "../components/ProductArt.jsx";
 import ProductCard from "../components/ProductCard.jsx";
@@ -41,7 +42,7 @@ function Hero() {
             <span className="relative z-10">Shop the collection</span>
             <span className="absolute inset-0 origin-left scale-x-0 bg-moss-soft transition-transform duration-500 group-hover:scale-x-100" />
           </Link>
-          <Link to="/shop?category=bags" className="underline underline-offset-[6px]">See the bags</Link>
+          <Link to="/shop?category=bags" className="inline-flex min-h-11 items-center underline underline-offset-[6px]">See the bags</Link>
         </motion.div>
       </div>
 
@@ -125,5 +126,6 @@ function Closing() {
 }
 
 export default function Home() {
+  usePageMeta({ path: "/" });
   return (<><Hero /><Marquee /><Arrivals /><Categories /><Statement /><Closing /></>);
 }

@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { usePageMeta } from "../seo.js";
 import { api } from "../api.js";
 import { naira } from "../cart/cartLogic.js";
 
 const read = () => { try { return JSON.parse(sessionStorage.getItem("folumade-last-order") || "null"); } catch { return null; } };
 
 export default function OrderStatus() {
+  usePageMeta({ title: "Your order", noindex: true });
   const { code } = useParams();
   const [order, setOrder] = useState(null);
   const [error, setError] = useState("");

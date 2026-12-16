@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { usePageMeta } from "../seo.js";
 import { api, API_URL } from "../api.js";
 import { Link } from "react-router-dom";
 import { useCart } from "../cart/CartContext.jsx";
@@ -21,6 +22,7 @@ function Field({ label, error, children }) {
 const input = "min-h-12 w-full border hairline bg-paper px-4 focus:border-moss";
 
 export default function Checkout() {
+  usePageMeta({ title: "Checkout", noindex: true });
   const { lines, subtotal, clear } = useCart();
   const [fees, setFees] = useState({});
   const [busy, setBusy] = useState(false);
