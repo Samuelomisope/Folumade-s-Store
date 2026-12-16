@@ -13,8 +13,8 @@ No secret is in the code. Every setting is an environment variable (names in `.e
    - `ALLOWED_ORIGINS`: the store address, e.g. `https://folumade-store.vercel.app` (comma-separate several)
    - `CLOUDINARY_CLOUD_NAME`: from Cloudinary
    - `ADMIN_EMAIL` and `ADMIN_PASSWORD` (12+ characters): the owner's login
-4. In Render's **Shell** tab, run once: `npm run seed:admin` (creates the owner login) and `npm run seed:samples` (adds six sample products, optional).
-5. Delete `ADMIN_PASSWORD` from Render after step 4 if you like; it is only needed for seeding. Running `seed:admin` again with a new password resets it.
+4. On the first start the server creates the owner login from `ADMIN_EMAIL` and `ADMIN_PASSWORD`, so no shell is needed. Set `SEED_SAMPLES` to `true` to add six sample products when the shop is empty (you can remove the variable afterwards). To change the owner password later, change `ADMIN_PASSWORD` and redeploy.
+   (`npm run seed:admin` and `npm run seed:samples` still work from a shell if you have one.)
 
 Never paste these values into chat or commit them.
 

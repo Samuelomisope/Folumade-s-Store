@@ -4,7 +4,7 @@ Do these in order. Environment variable values are set only in Render and Vercel
 
 ## 1. Deploy (free addresses first)
 1. Neon database, Render backend (root `api`), Vercel storefront (root `storefront`). Steps in `api/README.md`.
-2. On Render run `npm run seed:admin` and `npm run seed:samples` once (Shell tab).
+2. Set `ADMIN_EMAIL`, `ADMIN_PASSWORD` and (once) `SEED_SAMPLES=true` in Render; the server creates the owner login and samples on start.
 3. Vercel variables: `VITE_API_URL` (Render address), `VITE_SITE_URL` (the Vercel address for now), `VITE_CLOUDINARY_CLOUD_NAME`, `VITE_CLOUDINARY_UPLOAD_PRESET`, and when known `VITE_WHATSAPP` (digits with 234, e.g. 2348012345678), `VITE_INSTAGRAM`, `VITE_CONTACT_EMAIL`. Redeploy after changing any of them.
 4. Render variables: `ALLOWED_ORIGINS` and `SITE_URL` must both be the storefront address exactly (no trailing slash).
 
