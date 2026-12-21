@@ -13,4 +13,4 @@ const applied = await runMigrations(db, path.join(path.dirname(fileURLToPath(imp
 if (applied.length) console.log("Applied migrations:", applied.join(", "));
 await ensureAdmin(db, config);
 await ensureSamples(db, process.env.SEED_SAMPLES === "true");
-createApp({ db, config }).listen(config.port, () => console.log(`Folumade's Store API listening on ${config.port}`));
+createApp({ db, config }).listen(config.port, () => console.log(`FoluModa API listening on ${config.port}`));

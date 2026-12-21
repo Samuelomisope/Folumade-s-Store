@@ -38,7 +38,7 @@ export default function Header() {
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="mx-auto flex h-20 max-w-[88rem] items-center justify-between px-5 md:px-10">
-          <Link to="/" aria-label="Folumade's Store, home"><Logo /></Link>
+          <Link to="/" aria-label="FoluModa, home"><Logo /></Link>
           <nav aria-label="Main" className="hidden items-center gap-10 md:flex">
             {NAV.map((n) => (
               <NavLink key={n.to} to={n.to} end className="group relative py-1 text-[0.95rem]">
