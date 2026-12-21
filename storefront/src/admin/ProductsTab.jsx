@@ -1,22 +1,26 @@
 import { useCallback, useEffect, useState } from "react";
 import { CLOUD_NAME, UPLOAD_PRESET } from "../api.js";
 import { naira } from "../cart/cartLogic.js";
+import { shrinkImage } from "./resizeImage.js";
 import { field, button, ghost } from "./Admin.jsx";
 
 const blank = () => ({ name: "", blurb: "", details: "", category: "bags", priceNaira: "", images: [], isNew: true, active: true, variants: [{ size: "One size", color: "", stock: 1 }] });
 
-async function upload(file) {
-  if (!CLOUD_NAME || !UPLOAD_PRESET) throw new Error("Photo upload is not set up yet. See the setup guide (Cloudinary).");
-  if (!file.type.startsWith("image/") || file.size > 8 * 1024 * 1024) throw new Error("Choose a picture smaller than 8 MB.");
+// Photos are shrunk first. If Cloudinary names are set they go there directly; otherwise to the shop backend (Cloudflare R2).
+async function upload(file, sendPhoto) {
+  if (!file.type.startsWith("image/") || file.size > 25 * 1024 * 1024) throw new Error("Choose a picture (JPEG, PNG or WebP) under 25 MB.");
+  let blob;
+  try { blob = await shrinkImage(file); } catch { throw new Error("That picture could not be read. Try another one."); }
+  if (!CLOUD_NAME || !UPLOAD_PRESET) return sendPhoto(blob);
   const body = new FormData();
-  body.append("file", file); body.append("upload_preset", UPLOAD_PRESET);
+  body.append("file", blob); body.append("upload_preset", UPLOAD_PRESET);
   const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, { method: "POST", body });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.secure_url) throw new Error("The photo could not be uploaded. Try again.");
   return data.secure_url;
 }
 
-function Editor({ initial, categories, call, onDone }) {
+function Editor({ initial, categories, call, sendPhoto, onDone }) {
   const [p, setP] = useState(initial);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -25,7 +29,7 @@ function Editor({ initial, categories, call, onDone }) {
 
   const addPhotos = async (files) => {
     setError(""); setBusy(true);
-    try { const urls = []; for (const f of files) urls.push(await upload(f)); setP((x) => ({ ...x, images: [...x.images, ...urls].slice(0, 8) })); }
+    try { const urls = []; for (const f of files) urls.push(await upload(f, sendPhoto)); setP((x) => ({ ...x, images: [...x.images, ...urls].slice(0, 8) })); }
     catch (e) { setError(e.message); } finally { setBusy(false); }
   };
   const save = async (e) => {
@@ -59,7 +63,7 @@ function Editor({ initial, categories, call, onDone }) {
               <button type="button" className="absolute right-1 top-1 bg-moss px-2 text-bone" aria-label="Remove photo" onClick={() => set("images", p.images.filter((_, j) => j !== i))}>×</button></div>
           ))}
         </div>
-        <input className="mt-3" type="file" accept="image/*" multiple disabled={busy || p.images.length >= 8} onChange={(e) => { addPhotos([...e.target.files]); e.target.value = ""; }} />
+        <input className="mt-3" type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={busy || p.images.length >= 8} onChange={(e) => { addPhotos([...e.target.files]); e.target.value = ""; }} />
       </fieldset>
       <fieldset>
         <legend className="mb-2 font-medium">Sizes, colours and stock</legend>
@@ -85,7 +89,7 @@ function Editor({ initial, categories, call, onDone }) {
   );
 }
 
-export default function ProductsTab({ call, onChange }) {
+export default function ProductsTab({ call, sendPhoto, onChange }) {
   const [products, setProducts] = useState(null);
   const [categories, setCategories] = useState([]);
   const [editing, setEditing] = useState(null);
@@ -99,7 +103,7 @@ export default function ProductsTab({ call, onChange }) {
     if (!window.confirm(`Hide "${p.name}" from the shop? Old orders keep it.`)) return;
     try { await call(`/products/${p.id}`, { method: "DELETE" }); load(); onChange(); } catch (e) { setError(e.message); }
   };
-  if (editing) return <Editor initial={editing} categories={categories} call={call} onDone={() => { setEditing(null); load(); onChange(); }} />;
+  if (editing) return <Editor initial={editing} categories={categories} call={call} sendPhoto={sendPhoto} onDone={() => { setEditing(null); load(); onChange(); }} />;
   return (
     <div>
       <button className={button} onClick={() => setEditing(blank())}>Add a product</button>

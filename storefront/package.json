@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build && node scripts/seo.mjs",
     "preview": "vite preview",
-    "test": "node --test src/cart/*.test.js src/data/*.test.js src/*.test.js"
+    "test": "node --test src/cart/*.test.js src/data/*.test.js src/*.test.js src/admin/*.test.js"
   },
   "dependencies": {
     "motion": "^15.0.3",

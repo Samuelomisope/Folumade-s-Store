@@ -18,14 +18,20 @@ const variant = z.object({
   stock: z.number().int().min(0).max(100000),
 });
 
-export const productSchema = (cloud) =>
+/** Where product photos may come from: our Cloudinary account and our R2 public address. */
+export const imagePrefixes = (config) => [
+  ...(config.cloudinaryCloud ? [`https://res.cloudinary.com/${config.cloudinaryCloud}/`] : []),
+  ...(config.r2?.publicUrl ? [`${config.r2.publicUrl}/`] : []),
+];
+
+export const productSchema = (prefixes) =>
   z.object({
     name: z.string().trim().min(2).max(120),
     blurb: z.string().trim().max(500).default(""),
     details: z.array(z.string().trim().min(1).max(200)).max(12).default([]),
     category: z.string().trim().min(1).max(40),
     priceNaira: z.number().int().min(0).max(100000000),
-    images: z.array(z.string().url().max(500).refine((u) => cloud && u.startsWith(`https://res.cloudinary.com/${cloud}/`), "Images must be uploaded through the admin page")).max(8).default([]),
+    images: z.array(z.string().url().max(500).refine((u) => prefixes.some((p) => u.startsWith(p)), "Images must be uploaded through the admin page")).max(8).default([]),
     isNew: z.boolean().default(false),
     active: z.boolean().default(true),
     variants: z.array(variant).min(1).max(60).refine((v) => new Set(v.map((x) => `${x.size}|${x.color}`.toLowerCase())).size === v.length, "Each size and colour can appear only once"),
