@@ -2,7 +2,9 @@ import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import { usePageMeta } from "../seo.js";
 import { useCatalogue } from "../data/CatalogueContext.jsx";
-import ProductArt from "../components/ProductArt.jsx";
+import ProductArt, { ProductImage } from "../components/ProductArt.jsx";
+import { site } from "../data/site.js";
+import { pickHero } from "../data/catalogue.js";
 import ProductCard from "../components/ProductCard.jsx";
 import Marquee from "../components/Marquee.jsx";
 import { CurtainReveal, Parallax, RiseLines, ScrollWords } from "../components/motionBits.jsx";
@@ -24,8 +26,9 @@ function SpinningBadge() {
 
 function Hero() {
   const reduce = useReducedMotion();
-  const { products, byId } = useCatalogue();
-  const hero = byId("ife-tote") || products[0] || null;
+  const { products } = useCatalogue();
+  const hero = pickHero(products);
+  const bigPhoto = site.heroImage || hero?.image || "";
   return (
     <section className="mx-auto grid min-h-[100svh] max-w-[88rem] items-center gap-10 px-5 pb-16 pt-28 md:grid-cols-[1.1fr_0.9fr] md:gap-6 md:px-10">
       <div>
@@ -48,12 +51,16 @@ function Hero() {
 
       <div className="relative mx-auto w-full max-w-md md:max-w-none">
         <motion.div initial={reduce ? false : { clipPath: "inset(100% 0 0 0)" }} animate={{ clipPath: "inset(0% 0 0 0)" }} transition={{ delay: 0.35, duration: 1.4, ease: [0.22, 1, 0.36, 1] }} className="aspect-[4/5.2] w-full overflow-hidden rounded-t-[999px] bg-moss">
-          <Parallax amount={40} className="h-full w-full"><ProductArt kind="tote" tone="moss" className="h-full w-full" label="Ifé structured tote" /></Parallax>
+          <Parallax amount={40} className="h-full w-full">
+            {bigPhoto
+              ? <img src={bigPhoto} alt="" className="h-full w-full scale-110 object-cover" fetchPriority="high" />
+              : <ProductArt kind="tote" tone="moss" className="h-full w-full" label="" />}
+          </Parallax>
         </motion.div>
         <SpinningBadge />
         <motion.div animate={reduce ? undefined : { y: [0, -10, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="absolute -bottom-5 left-4 md:-left-8">
           {hero && <Link to={`/product/${hero.id}`} className="flex items-center gap-4 bg-bone px-5 py-4 shadow-[0_20px_50px_-20px_rgba(30,58,47,.5)]">
-            <span className="block h-14 w-11 overflow-hidden"><ProductArt kind="tote" tone="sand" className="h-full w-full" /></span>
+            <span className="block h-14 w-11 overflow-hidden bg-bone-deep"><ProductImage product={hero} className="h-full w-full" /></span>
             <span><span className="font-display block text-lg leading-tight">{hero.name}</span><span className="text-sm">{naira(hero.price)}</span></span>
           </Link>}
         </motion.div>
