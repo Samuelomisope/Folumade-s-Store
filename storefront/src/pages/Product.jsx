@@ -64,7 +64,7 @@ export default function Product() {
       <div className="grid gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
         <div className="grid grid-cols-[1fr] gap-4 md:grid-cols-2">
           <AnimatePresence mode="wait">
-            <motion.div key={tone} initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }} className="aspect-[4/5] overflow-hidden bg-bone-deep md:col-span-2">
+            <motion.div key={tone} initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }} className="aspect-[4/5] max-h-[68svh] w-full overflow-hidden bg-bone-deep md:col-span-2 md:max-h-none">
               <ProductImage product={product} tone={tone} className="h-full w-full" />
             </motion.div>
           </AnimatePresence>
