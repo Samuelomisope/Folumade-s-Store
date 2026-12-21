@@ -41,7 +41,7 @@ export default function Shop() {
         </label>
       </div>
       <p className="mt-6 text-sm opacity-70" aria-live="polite">{items.length} piece{items.length === 1 ? "" : "s"}</p>
-      <motion.div layout className="mt-8 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.div layout className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {items.map((p) => (
             <motion.div key={p.id} layout initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>

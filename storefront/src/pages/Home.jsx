@@ -71,7 +71,7 @@ function Arrivals() {
         <h2 className="font-display max-w-xl text-5xl italic leading-[1.02] md:text-7xl">New this week</h2>
         <Link to="/shop" className="hidden underline underline-offset-[6px] md:block">View everything</Link>
       </div>
-      <div className="grid gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-16 lg:grid-cols-3">
         {picks.map((p, i) => (
           <CurtainReveal key={p.id} delay={(i % 3) * 0.1} className={i % 3 === 1 ? "lg:mt-16" : i % 3 === 2 ? "lg:mt-32" : ""}>
             <ProductCard product={p} tall={i % 2 === 0} />
