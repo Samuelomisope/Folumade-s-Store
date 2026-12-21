@@ -29,7 +29,7 @@ export default function Footer() {
           <p className="mt-4 opacity-70">We deliver to every state in Nigeria.</p>
         </div>
       </div>
-      <div className="border-t border-bone/15 px-5 py-6 text-sm opacity-70 md:px-10"><div className="mx-auto max-w-[88rem]">&copy; {new Date().getFullYear()} Folumade&rsquo;s Store</div></div>
+      <div className="border-t border-bone/15 px-5 py-6 text-sm opacity-70 md:px-10"><div className="mx-auto max-w-[88rem]">&copy; {new Date().getFullYear()} FoluModa</div></div>
     </footer>
   );
 }

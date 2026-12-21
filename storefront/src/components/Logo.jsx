@@ -28,7 +28,7 @@ export default function Logo({ className = "" }) {
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
       <Monogram size={46} />
-      <span className="font-display text-[1.35rem] leading-none italic tracking-tight">Folumade&rsquo;s Store</span>
+      <span className="font-display text-[1.35rem] leading-none italic tracking-tight">FoluModa</span>
     </span>
   );
 }

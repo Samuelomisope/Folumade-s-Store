@@ -2,7 +2,7 @@
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const naira = (n) => `₦${Number(n).toLocaleString("en-NG")}`;
 
-export function createMailer({ apiKey, from, shopName = "Folumade's Store", ownerEmail, fetchImpl = fetch, log = console }) {
+export function createMailer({ apiKey, from, shopName = "FoluModa", ownerEmail, fetchImpl = fetch, log = console }) {
   async function send({ to, subject, html }) {
     if (!apiKey || !from || !to) return false;
     try {

@@ -2,7 +2,7 @@
 // VITE_WHATSAPP: digits with country code, e.g. 2348012345678. VITE_INSTAGRAM: handle. VITE_CONTACT_EMAIL. VITE_SITE_URL: the live address.
 const env = import.meta.env || {}; // empty under plain Node (unit tests)
 export const site = {
-  name: "Folumade's Store",
+  name: "FoluModa",
   whatsapp: env.VITE_WHATSAPP || "",
   instagram: env.VITE_INSTAGRAM || "",
   email: env.VITE_CONTACT_EMAIL || "",
