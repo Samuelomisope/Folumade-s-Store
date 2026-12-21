@@ -10,6 +10,11 @@ export function loadConfig(env = process.env) {
     cloudinaryCloud: (env.CLOUDINARY_CLOUD_NAME || "").trim(),
     adminEmail: (env.ADMIN_EMAIL || "").trim().toLowerCase(),
     adminPassword: env.ADMIN_PASSWORD || "",
+    // Photo storage on Cloudflare R2 (optional; Cloudinary links are still accepted). Set in Render only.
+    r2: {
+      accountId: env.R2_ACCOUNT_ID || "", accessKeyId: env.R2_ACCESS_KEY_ID || "", secretAccessKey: env.R2_SECRET_ACCESS_KEY || "",
+      bucket: env.R2_BUCKET || "", publicUrl: (env.R2_PUBLIC_URL || "").replace(/\/+$/, ""),
+    },
     // Optional until the shop is ready for payments and email. Set in Render only.
     paystackSecret: env.PAYSTACK_SECRET_KEY || "",
     resendKey: env.RESEND_API_KEY || "",

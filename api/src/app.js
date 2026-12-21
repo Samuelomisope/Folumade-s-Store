@@ -5,17 +5,18 @@ import { rateLimit, ipKeyGenerator } from "express-rate-limit";
 import { z } from "zod";
 import { verifyPassword, signToken, readToken } from "./auth.js";
 import { HttpError } from "./rules.js";
-import { parse, loginSchema, productSchema, statusSchema, feesSchema, codeSchema } from "./validate.js";
+import { parse, loginSchema, productSchema, imagePrefixes, statusSchema, feesSchema, codeSchema } from "./validate.js";
 import * as shop from "./shop.js";
 import { createPaystack, validSignature, newReference } from "./paystack.js";
 import { createMailer } from "./mail.js";
+import { createR2, MAX_UPLOAD_BYTES } from "./storage.js";
 
 const uuid = z.string().uuid();
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res)).catch(next);
 // A dummy hash so a wrong email takes about as long as a wrong password.
 const DUMMY = "scrypt$00000000000000000000000000000000$" + "00".repeat(64);
 
-export function createApp({ db, config, paystack = createPaystack(config.paystackSecret), mailer = createMailer({ apiKey: config.resendKey, from: config.mailFrom, ownerEmail: config.adminEmail }) }) {
+export function createApp({ db, config, paystack = createPaystack(config.paystackSecret), mailer = createMailer({ apiKey: config.resendKey, from: config.mailFrom, ownerEmail: config.adminEmail }), storage = createR2(config.r2 || {}) }) {
   const app = express();
   app.disable("x-powered-by");
   app.set("trust proxy", 1);
@@ -121,8 +122,16 @@ export function createApp({ db, config, paystack = createPaystack(config.paystac
     })().then(() => next(), next);
   });
   const id = (req) => parse(uuid, req.params.id);
-  const productBody = (req) => parse(productSchema(config.cloudinaryCloud), req.body);
+  const productBody = (req) => parse(productSchema(imagePrefixes(config)), req.body);
 
+  // Photos arrive as raw image bytes (not JSON). The server checks the real file type and size, then stores it in R2.
+  admin.post("/uploads", express.raw({ type: ["image/jpeg", "image/png", "image/webp"], limit: MAX_UPLOAD_BYTES }), wrap(async (req, res) => {
+    if (!storage) throw new HttpError(503, "Photo storage is not set up yet.");
+    if (!Buffer.isBuffer(req.body) || req.body.length === 0) throw new HttpError(415, "Send a JPEG, PNG or WebP picture.");
+    const url = await storage.putImage(req.body);
+    if (!url) throw new HttpError(415, "That file is not a JPEG, PNG or WebP picture.");
+    res.status(201).json({ url });
+  }));
   admin.get("/me", (req, res) => res.json({ email: req.admin.email }));
   admin.get("/summary", wrap(async (_req, res) => res.json(await shop.summary(db))));
   admin.get("/products", wrap(async (_req, res) => res.json({ products: await shop.listProducts(db, { includeInactive: true }) })));

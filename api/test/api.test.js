@@ -95,8 +95,8 @@ test("delivery fees and summary", async () => {
 
 test("sample products pass the shop's own validation", async () => {
   const { SAMPLES } = await import("../src/seed-samples.js");
-  const { parse, productSchema } = await import("../src/validate.js");
-  for (const s of SAMPLES) parse(productSchema("democloud"), s);
+  const { parse, productSchema, imagePrefixes } = await import("../src/validate.js");
+  for (const s of SAMPLES) parse(productSchema(imagePrefixes({ cloudinaryCloud: "democloud" })), s);
   assert.equal(SAMPLES.length, 6);
 });
 

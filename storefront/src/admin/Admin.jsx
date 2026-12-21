@@ -55,6 +55,17 @@ export default function Admin() {
     catch (e) { if (e instanceof ApiError && e.status === 401) signOut(); throw e; }
   }, [token, signOut]);
 
+  // Photos go to the shop backend as raw bytes (it stores them in R2). Same sign-out rule as other admin calls.
+  const sendPhoto = useCallback(async (blob) => {
+    let res;
+    try { res = await fetch(`${API_URL}/api/admin/uploads`, { method: "POST", headers: { "Content-Type": blob.type, Authorization: `Bearer ${token}` }, body: blob }); }
+    catch { throw new Error("Could not reach the shop. Check your connection and try again."); }
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) signOut();
+    if (!res.ok) throw new Error(data.error || "The photo could not be uploaded. Try again.");
+    return data.url;
+  }, [token, signOut]);
+
   const loadSummary = useCallback(() => { call("/summary").then(setSummary).catch(() => {}); }, [call]);
   useEffect(() => { if (token) loadSummary(); }, [token, loadSummary, tab]);
 
@@ -80,7 +91,7 @@ export default function Admin() {
       </div>
       <div className="mt-8">
         {tab === "orders" && <OrdersTab call={call} onChange={loadSummary} />}
-        {tab === "products" && <ProductsTab call={call} onChange={loadSummary} />}
+        {tab === "products" && <ProductsTab call={call} sendPhoto={sendPhoto} onChange={loadSummary} />}
         {tab === "discounts" && <DiscountsTab call={call} />}
         {tab === "delivery" && <FeesTab call={call} />}
       </div>
