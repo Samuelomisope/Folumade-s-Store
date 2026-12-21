@@ -16,6 +16,11 @@ export function fromApi(p) {
   };
 }
 
+/** The product shown big on the home page: the newest one that has a real photo, else the first sample, else nothing. */
+export function pickHero(products) {
+  return products.find((p) => p.image) || products.find((p) => p.id === "ife-tote") || products[0] || null;
+}
+
 /** How many of one size and colour are left, or the product's total if either is not chosen yet. */
 export function stockFor(product, size, color) {
   if (!product.variants) return product.stock;

@@ -6,6 +6,8 @@ export const site = {
   whatsapp: env.VITE_WHATSAPP || "",
   instagram: env.VITE_INSTAGRAM || "",
   email: env.VITE_CONTACT_EMAIL || "",
+  // A full https:// link to the photo shown big on the home page (for example a photo in the R2 bucket). Empty = newest product photo.
+  heroImage: /^https:\/\//.test(env.VITE_HERO_IMAGE || "") ? env.VITE_HERO_IMAGE : "",
   url: (env.VITE_SITE_URL || "").replace(/\/+$/, ""),
 };
 
